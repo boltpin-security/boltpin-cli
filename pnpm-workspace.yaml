@@ -1,0 +1,3 @@
+# Boltpin Security Open-Core TypeScript Workspace
+packages:
+  - "packages/mcp-guard"

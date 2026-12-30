@@ -1,0 +1,22 @@
+{
+  "name": "boltpin-cli-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Boltpin CLI source distribution",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "build": "pnpm --filter boltpin build",
+    "test": "pnpm --filter boltpin test && pnpm --filter boltpin build && node packages/mcp-guard/scripts/verify-package.mjs",
+    "typecheck": "pnpm --filter boltpin typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.9.3"
+  }
+}

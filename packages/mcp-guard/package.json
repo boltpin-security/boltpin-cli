@@ -1,0 +1,63 @@
+{
+  "name": "boltpin",
+  "version": "0.1.0",
+  "description": "Zero-DB inline MCP runtime firewall for Cursor, Claude Desktop, and local AI agents",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "boltpin": "./dist/cli.js",
+    "mcp-guard": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "README.md",
+    "LICENSE",
+    "scripts/demo.mjs"
+  ],
+  "scripts": {
+    "demo": "node dist/cli.js demo",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "prepublishOnly": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json && node --test dist/mcp-guard.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "security",
+    "runtime-firewall",
+    "prompt-injection",
+    "ssrf",
+    "sql-guard",
+    "tool-pinning",
+    "owasp-mcp03"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/boltpin-security/boltpin-cli.git",
+    "directory": "packages/mcp-guard"
+  },
+  "homepage": "https://boltpin.tech",
+  "bugs": {
+    "url": "https://github.com/boltpin-security/boltpin-cli/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.9.3"
+  }
+}
